@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Святые места — Православный молитвослов</title>
+  <meta name="description" content="Православные монастыри России на карте: описание, поиск и маршруты.">
+  <meta name="theme-color" content="#a9762f">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__cross" aria-hidden="true">☦</span>
+        <span class="brand__text">Молитвослов</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="nav__link" href="catalog.html">Молитвы</a>
+        <a class="nav__link" href="calendar.html">Календарь</a>
+        <a class="nav__link nav__link--active" href="places.html">Святые места</a>
+        <a class="nav__link" href="index.html#favorites-section">Избранное</a>
+      </nav>
+      <div class="toolbar">
+        <button type="button" class="btn btn-icon" data-action="theme" aria-label="Переключить тему">Тема</button>
+        <button type="button" class="btn btn-icon" data-action="share" aria-label="Поделиться ссылкой">Ссылка</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <h1 class="section__title">Святые места <span class="muted">(<span id="places-total">0</span>)</span></h1>
+    <p class="section__lead">Монастыри и обители России. Выберите святыню — карта переедет к ней; ссылка под картой открывает место в Яндекс.Картах, где можно построить маршрут.</p>
+
+    <div class="places">
+      <div id="places-list" class="places__list" role="list"></div>
+      <div class="places__map-wrap">
+        <iframe id="map" class="places__map" title="Карта святых мест" loading="lazy"
+          src="https://yandex.ru/map-widget/v1/?ll=38.500%2C57.500&amp;z=4"
+          allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="places__map-meta">
+          <span id="map-caption">Выберите место из списка</span>
+          <a id="map-link" class="btn" href="https://yandex.ru/maps" target="_blank" rel="noopener noreferrer">Открыть в Яндекс.Картах ↗</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="footer">
+    <p class="footer__ornament" aria-hidden="true">✧ ❖ ✧</p>
+    <p>Описания приведены для ознакомления; расписание богослужений уточняйте в епархии.</p>
+    <p class="footer__small">Святых мест: <span id="footer-places">0</span></p>
+  </footer>
+
+  <script src="data/places.js"></script>
+  <script src="data/extra-places.js"></script>
+  <script src="data/places-wd.js"></script>
+  <script src="assets/places-map.js" defer></script>
+  <script src="assets/places-ui.js" defer></script>
+  <script src="assets/places-page.js" defer></script>
+</body>
+</html>

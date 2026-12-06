@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Календарь праздников — Православный молитвослов</title>
+  <meta name="description" content="Православный календарь: неподвижные и переходящие праздники, ближайшие даты.">
+  <meta name="theme-color" content="#a9762f">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__cross" aria-hidden="true">☦</span>
+        <span class="brand__text">Молитвослов</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="nav__link" href="catalog.html">Молитвы</a>
+        <a class="nav__link nav__link--active" href="calendar.html">Календарь</a>
+        <a class="nav__link" href="places.html">Святые места</a>
+        <a class="nav__link" href="index.html#favorites-section">Избранное</a>
+      </nav>
+      <div class="toolbar">
+        <button type="button" class="btn btn-icon" data-action="theme" aria-label="Переключить тему">Тема</button>
+        <button type="button" class="btn btn-icon" data-action="share" aria-label="Поделиться ссылкой">Ссылка</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="calendar" class="section">
+    <h1 class="section__title">Календарь праздников</h1>
+    <p class="section__lead">Неподвижные праздники и переходящие (от Пасхи) по гражданскому стилю. Нажмите на день, чтобы увидеть его праздники; праздник в списке справа открывает молитву или тропарь.</p>
+
+    <div class="cal-controls">
+      <button type="button" class="btn" id="cal-prev" aria-label="Предыдущий месяц">←</button>
+      <span class="cal-year" id="cal-year">—</span>
+      <button type="button" class="btn" id="cal-next" aria-label="Следующий месяц">→</button>
+    </div>
+
+    <div class="cal-layout">
+      <div id="calendar-grid" class="cal-grid cal-grid--single"></div>
+      <aside class="cal-side">
+        <h3 class="cal-side__title">Ближайшие праздники</h3>
+        <div id="calendar-upcoming" class="cal-upcoming"></div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="footer">
+    <p class="footer__ornament" aria-hidden="true">✧ ❖ ✧</p>
+    <p>Даты приведены по гражданскому стилю; сверяйте с церковным календарём.</p>
+  </footer>
+
+  <script src="data/calendar.js"></script>
+  <script src="assets/places-page.js" defer></script>
+  <script src="assets/calendar-view.js" defer></script>
+</body>
+</html>

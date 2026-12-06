@@ -173,6 +173,12 @@
 .place.active .place__title, .place__title { color: var(--text); }
 .place.active .place__city, .place.active .place__text { color: var(--muted); }
 
+/* один месяц на странице календаря */
+.cal-grid--single { max-width: 480px; grid-template-columns: 1fr; }
+.cal-grid--single .cal-month { padding: 16px 18px 18px; }
+.cal-grid--single .cal-month__title { font-size: 18px; margin-bottom: 12px; }
+.cal-grid--single .cal-day { font-size: 14px; }
+
 .places-filter { margin-bottom: 10px; }
 .places-filter .search-input { font-size: 14px; padding: 9px 12px; }
 #places-more { margin-top: 10px; }

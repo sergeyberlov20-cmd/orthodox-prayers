@@ -78,10 +78,12 @@
     found.slice(0, HOME_CARDS).forEach(function (p) { frag.appendChild(makeCard(p)); });
     el.list.appendChild(frag);
 
-    el.count.textContent = found.length > HOME_CARDS
-      ? Math.min(HOME_CARDS, found.length) + ' из ' + found.length
-      : String(found.length);
-    el.empty.hidden = found.length > 0;
+    if (el.count) {
+      el.count.textContent = found.length > HOME_CARDS
+        ? Math.min(HOME_CARDS, found.length) + ' из ' + found.length
+        : String(found.length);
+    }
+    if (el.empty) el.empty.hidden = found.length > 0;
 
     var old = document.getElementById('all-link');
     if (old) old.remove();
