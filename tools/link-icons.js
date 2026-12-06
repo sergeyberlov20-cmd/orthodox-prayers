@@ -8,7 +8,7 @@ const OUT = path.join(ROOT, 'data', 'icon-links.js');
 
 global.window = { ICONS: [], ICON_IMAGES: {} };
 require(path.join(ROOT, 'data', 'icons.js'));
-require(path.join(ROOT, 'data', 'icons-wiki.js'));
+require(path.join(ROOT, 'data', 'icons-auto.js'));
 const icons = global.window.ICONS;
 
 const manRaw = fs.readFileSync(path.join(ROOT, 'data', 'chunks', 'manifest.js'), 'utf8');

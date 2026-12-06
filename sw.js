@@ -20,7 +20,7 @@ var SHELL = [
   './data/prayers.js',
   './data/places.js',
   './data/icons.js',
-  './data/icons-wiki.js',
+  './data/icons-auto.js',
   './data/icons-patch.js',
   './data/icon-links.js',
   './data/calendar.js',

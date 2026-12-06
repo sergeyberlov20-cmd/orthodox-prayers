@@ -1,4 +1,4 @@
-/* Дополнение икон: картинки из Wikimedia Commons по названию, даты празднований из текста.
+﻿/* Дополнение икон: картинки из Wikimedia Commons по названию, даты празднований из текста.
    Результат: data/icons-patch.js  (window.ICON_PATCH = { id: { feast, img } })
    Запуск: node tools/fix-icons.js */
 const fs = require('fs');
@@ -13,7 +13,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 global.window = { ICONS: [], ICON_IMAGES: {} };
 require(path.join(ROOT, 'data', 'icons.js'));
-require(path.join(ROOT, 'data', 'icons-wiki.js'));
+require(path.join(ROOT, 'data', 'icons-auto.js'));
 const icons = global.window.ICONS;
 const imgMap = global.window.ICON_IMAGES || {};
 icons.forEach(i => { if (!i.img && imgMap[i.id]) i.img = imgMap[i.id]; });

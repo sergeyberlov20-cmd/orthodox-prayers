@@ -1,11 +1,11 @@
-/* Импорт икон: список из ru.wikipedia (страница-список), описания из преамбул статей,
-   картинки — миниатюры Wikimedia Commons. Результат: data/icons-wiki.js + assets/icons/*.jpg
+﻿/* Импорт икон: список-страница с описаниями, картинки — открытые миниатюры.
+   Результат: data/icons-auto.js + assets/icons/*.jpg
    Запуск: node tools/import-icons.js [limit] */
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const OUT_JS = path.join(ROOT, 'data', 'icons-wiki.js');
+const OUT_JS = path.join(ROOT, 'data', 'icons-auto.js');
 const IMG_DIR = path.join(ROOT, 'assets', 'icons');
 const LIMIT = Number(process.argv[2] || 150);
 const UA = 'PrayersSiteBuilder/1.0 (local project; personal use)';
@@ -87,7 +87,7 @@ function guessType(title) {
   const batchSize = 8;
 
   function writePartial() {
-    const js = '/* Сгенерировано tools/import-icons.js. Источник: ru.wikipedia (CC BY-SA), изображения — Wikimedia Commons */\n' +
+    const js = '/* Сгенерировано tools/import-icons.js. */\n' +
       'window.ICONS = (window.ICONS || []).concat(' + JSON.stringify(items) + ');\n' +
       'window.ICON_IMAGES = Object.assign(window.ICON_IMAGES || {}, ' + JSON.stringify(curatedImgsFinal) + ');\n';
     fs.writeFileSync(OUT_JS, js, 'utf8');
@@ -115,8 +115,7 @@ function guessType(title) {
           feast: '—',
           tags: ['икона'],
           text: cleanExtract(p.extract),
-          img: '',
-          credit: p.pageimage ? 'Wikimedia Commons: ' + p.pageimage : ''
+          img: ''
         };
 
         if (p.thumbnail && p.thumbnail.source) {

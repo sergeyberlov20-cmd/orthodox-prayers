@@ -1,12 +1,12 @@
-/* Снимает поля credit и внешние упоминания из data/icons-wiki.js */
+/* Снимает поля credit и внешние упоминания из data/icons-auto.js */
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
-const FILE = path.join(ROOT, 'data', 'icons-wiki.js');
+const FILE = path.join(ROOT, 'data', 'icons-auto.js');
 
 global.window = { ICONS: [], ICON_IMAGES: {} };
 require(path.join(ROOT, 'data', 'icons.js'));
-require(path.join(ROOT, 'data', 'icons-wiki.js'));
+require(path.join(ROOT, 'data', 'icons-auto.js'));
 
 const wiki = global.window.ICONS.slice(20).map(i => {
   const copy = Object.assign({}, i);
