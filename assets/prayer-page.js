@@ -83,6 +83,29 @@
       btns[i].hidden = !dual;
       btns[i].classList.toggle('active', btns[i].getAttribute('data-lang') === state.lang);
     }
+
+    var box = document.getElementById('pp-icons');
+    if (box) {
+      var map = window.ICON_FOR_PRAYER || {};
+      var titles = map[it.id] || [];
+      box.innerHTML = '';
+      if (titles.length) {
+        var lab = document.createElement('span');
+        lab.className = 'card-meta';
+        lab.textContent = 'Икона:';
+        box.appendChild(lab);
+        titles.slice(0, 3).forEach(function (t) {
+          var a = document.createElement('a');
+          a.className = 'btn';
+          a.href = 'icons.html?q=' + encodeURIComponent(t);
+          a.textContent = t + ' →';
+          box.appendChild(a);
+        });
+        box.hidden = false;
+      } else {
+        box.hidden = true;
+      }
+    }
     if (el.fav) {
       el.fav.hidden = false;
       var on = state.favs.indexOf(it.id) !== -1;

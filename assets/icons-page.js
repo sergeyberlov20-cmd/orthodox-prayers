@@ -4,7 +4,16 @@
 
   var icons = Array.isArray(window.ICONS) ? window.ICONS : [];
   var imgMap = window.ICON_IMAGES || {};
-  icons.forEach(function (i) { if (!i.img && imgMap[i.id]) i.img = imgMap[i.id]; });
+  var patch = window.ICON_PATCH || {};
+  icons.forEach(function (i) {
+    if (!i.img && imgMap[i.id]) i.img = imgMap[i.id];
+    var p = patch[i.id];
+    if (p) {
+      if (!i.img && p.img) i.img = p.img;
+      if (p.feast) i.feast = p.feast;
+    }
+    delete i.credit; /* без внешних упоминаний */
+  });
   var list = document.getElementById('icons-list');
   var chips = document.getElementById('icons-cats');
   var search = document.getElementById('icons-search');
@@ -14,6 +23,16 @@
 
   var ALL = 'Все';
   var state = { type: ALL, q: '' };
+
+  (function initFromUrl() {
+    try {
+      var p = new URLSearchParams(location.search);
+      var q = p.get('q');
+      if (q && search) { state.q = q.trim().toLowerCase(); search.value = q; }
+      var t = p.get('type');
+      if (t) state.type = t;
+    } catch (e) {}
+  })();
 
   function types() {
     var seen = Object.create(null), out = [ALL];

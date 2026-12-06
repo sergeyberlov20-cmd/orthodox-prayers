@@ -21,6 +21,8 @@ var SHELL = [
   './data/places.js',
   './data/icons.js',
   './data/icons-wiki.js',
+  './data/icons-patch.js',
+  './data/icon-links.js',
   './data/calendar.js',
   './assets/icon.svg'
 ];

@@ -195,6 +195,7 @@
 }
 [data-theme="dark"] .icon-card__media img { background: #241f18; }
 .icon-card__link { margin-top: 12px; font-size: 13px; display: inline-flex; }
+.icon-hint { font-size: 12px; color: var(--muted); margin: 8px 0 14px; }
 
 /* один месяц на странице календаря */
 .cal-grid--single { max-width: 480px; grid-template-columns: 1fr; }

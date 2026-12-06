@@ -171,6 +171,15 @@
     timer = setTimeout(function () { state.search = v; shown = PAGE; renderList(); }, 200);
   });
 
+  var iconSearch = document.getElementById('icon-search');
+  if (iconSearch) {
+    iconSearch.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      var v = (iconSearch.value || '').trim();
+      location.href = 'icons.html' + (v ? '?q=' + encodeURIComponent(v) : '');
+    });
+  }
+
   applyTheme();
   renderCats();
   renderList();
