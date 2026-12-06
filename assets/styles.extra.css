@@ -184,6 +184,17 @@
 }
 .icon-card__title { font-family: Georgia, 'PT Serif', serif; font-size: 18px; font-weight: 600; margin: 0 0 4px; line-height: 1.3; }
 .icon-card__text { font-size: 14px; color: var(--muted); margin: 10px 0 0; line-height: 1.6; }
+.icon-card__media { margin: -4px 0 12px; }
+.icon-card__media img {
+  display: block;
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+  background: #f6efe2;
+  border-radius: 10px;
+}
+[data-theme="dark"] .icon-card__media img { background: #241f18; }
+.icon-card__link { margin-top: 12px; font-size: 13px; display: inline-flex; }
 
 /* один месяц на странице календаря */
 .cal-grid--single { max-width: 480px; grid-template-columns: 1fr; }

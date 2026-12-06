@@ -3,6 +3,8 @@
   'use strict';
 
   var icons = Array.isArray(window.ICONS) ? window.ICONS : [];
+  var imgMap = window.ICON_IMAGES || {};
+  icons.forEach(function (i) { if (!i.img && imgMap[i.id]) i.img = imgMap[i.id]; });
   var list = document.getElementById('icons-list');
   var chips = document.getElementById('icons-cats');
   var search = document.getElementById('icons-search');
@@ -39,9 +41,39 @@
     return hay.indexOf(state.q) !== -1;
   }
 
+  function prayerLink(i) {
+    var manifest = Array.isArray(window.SCRAPED_MANIFEST) ? window.SCRAPED_MANIFEST : [];
+    var key = String(i.title)
+      .replace(/икона|иконы|Божией Матери|Пресвятой Богородицы|Богородицы|преподобного|Спасителя/gi, '')
+      .replace(/[«»"()]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    var words = key.split(' ').filter(function (w) { return w.length > 3; });
+    var phrase = words.slice(0, 2).join(' ') || key;
+
+    if (phrase) {
+      var found = manifest.find(function (p) { return p.title && p.title.toLowerCase().indexOf(phrase.toLowerCase()) !== -1; });
+      if (found) return { href: 'reader.html?id=' + encodeURIComponent(found.id), label: 'Молитва: ' + found.title };
+    }
+    return { href: 'catalog.html?q=' + encodeURIComponent(phrase), label: 'Найти молитвы' };
+  }
+
   function card(i) {
     var d = document.createElement('article');
     d.className = 'icon-card';
+
+    if (i.img) {
+      var media = document.createElement('div');
+      media.className = 'icon-card__media';
+      var img = document.createElement('img');
+      img.src = i.img;
+      img.alt = i.title;
+      img.loading = 'lazy';
+      img.width = 220;
+      img.height = 300;
+      media.appendChild(img);
+      d.appendChild(media);
+    }
 
     var t = document.createElement('h2');
     t.className = 'icon-card__title';
@@ -58,6 +90,14 @@
     d.appendChild(t);
     d.appendChild(m);
     d.appendChild(p);
+
+    var link = prayerLink(i);
+    var a = document.createElement('a');
+    a.className = 'btn icon-card__link';
+    a.href = link.href;
+    a.textContent = link.label + ' →';
+    d.appendChild(a);
+
     return d;
   }
 
