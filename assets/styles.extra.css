@@ -1,0 +1,259 @@
+/* === supplement: недостающие правила (модель их не отдала) === */
+.section { max-width: 1180px; margin: 0 auto; padding: 40px 20px 8px; }
+.section__title { font-family: Georgia, 'PT Serif', serif; font-weight: 600; font-size: clamp(22px, 3vw, 32px); margin: 0 0 12px; }
+.section__lead { color: var(--muted); max-width: 760px; margin: 0 0 18px; }
+.muted { color: var(--muted); font-weight: 400; }
+.empty { font-style: italic; color: var(--muted); padding: 12px 0; }
+.warning { color: #a2441f; font-style: italic; }
+[data-theme="dark"] .warning { color: #e0a27a; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 18px; }
+.chip { border: 1px solid var(--border); background: var(--panel); color: var(--text); border-radius: 999px; padding: 6px 14px; font-size: 14px; cursor: pointer; transition: background-color 150ms, border-color 150ms, color 150ms; }
+.chip:hover { border-color: var(--accent); }
+.chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+[data-theme="dark"] .chip.active { color: #14110e; }
+.search-input { width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); color: var(--text); font-size: 15px; }
+.search-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 8px; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; box-shadow: var(--shadow); cursor: pointer; transition: transform 150ms, border-color 150ms; }
+.card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card-title { font-family: Georgia, 'PT Serif', serif; font-size: 17px; font-weight: 600; margin: 0 0 6px; }
+.card-meta { color: var(--muted); font-size: 13px; margin: 0; }
+.places { display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; align-items: start; }
+.places__list { max-height: 560px; overflow-y: auto; padding-right: 6px; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
+.places__map-wrap { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 12px; box-shadow: var(--shadow); }
+.places__map { width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: 10px; display: block; }
+.places__map-meta { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 10px; font-size: 13px; color: var(--muted); }
+.place { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow); cursor: pointer; transition: transform 150ms, border-color 150ms; }
+.place:hover { transform: translateY(-2px); border-color: var(--accent); }
+.place.active { border-color: var(--accent); background: var(--accent-soft); }
+.place__title { font-family: Georgia, 'PT Serif', serif; font-size: 17px; font-weight: 600; margin: 0 0 2px; }
+.place__city { color: var(--muted); font-size: 13px; margin: 0 0 6px; }
+.place__text { font-size: 14px; color: var(--muted); margin: 0; }
+.modal { display: flex; }
+.modal[hidden] { display: none; }
+.modal-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(12px); background: #221c14; color: #f4ecdf; padding: 12px 18px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); z-index: 2000; opacity: 0; transition: opacity 200ms, transform 200ms; font-size: 14px; pointer-events: none; }
+.toast:not([hidden]) { opacity: 1; transform: translateX(-50%) translateY(0); }
+.footer { border-top: 1px solid var(--border); background: var(--panel); color: var(--muted); text-align: center; padding: 28px 20px; font-size: 13px; }
+.footer__ornament { color: var(--accent); letter-spacing: .5em; margin: 0 0 8px; }
+.footer__small { opacity: .8; margin: 6px 0 0; }
+@media (max-width: 900px) { .places { grid-template-columns: 1fr; } .places__list { max-height: none; } }
+@media (max-width: 700px) { .nav { display: none; } .hero { height: clamp(360px, 48vh, 460px); } .grid { grid-template-columns: 1fr; } }
+@media print {
+  .site-header, .hero, .footer, .modal-actions, .places, #prayers, #favorites-section, .toast, .skip-link, .section__lead { display: none !important; }
+  body { background: #fff; color: #000; }
+  .modal { position: static; background: none; display: block; }
+  .modal-panel { border: 0; box-shadow: none; max-height: none; width: 100%; padding: 0; }
+  .reader-title { font-size: 16pt; margin: 0 0 10px; }
+  .prayer-text { font-size: 13pt; line-height: 1.6; }
+}
+/* === компактная карта: меньше площадь, рекламный блок Яндекса не влезает === */
+.places { grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+.places__map-wrap { overflow: hidden; }
+.places__map { aspect-ratio: auto; height: 260px; }
+@media (max-width: 900px) { .places__map { height: 240px; } }
+/* === GIF-фон hero (активируется, когда в data/hero.js задан HERO_GIF) === */
+.hero__sky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--hero-gif, none);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 400ms;
+}
+.has-hero-gif .hero__sky::after { opacity: .55; }
+.has-hero-gif .hero__glow { opacity: .3; }
+
+/* === гарантированные правила шапки и hero (перекрывают модельные) === */
+.site-header { position: sticky; top: 0; z-index: 1000; background: color-mix(in srgb, var(--panel) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+.site-header__inner { max-width: 1180px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 16px; justify-content: space-between; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
+.brand__cross { font-size: 24px; line-height: 1; color: var(--accent); }
+.brand__text { font-family: Georgia, 'PT Serif', serif; font-size: 20px; letter-spacing: .02em; }
+.nav { display: flex; gap: 2px; flex-wrap: wrap; }
+.nav__link { padding: 8px 12px; border-radius: 8px; color: inherit; text-decoration: none; font-size: 15px; transition: background-color 150ms; }
+.nav__link:hover { background: var(--accent-soft); }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.btn { border: 1px solid var(--border); background: var(--panel); color: var(--text); border-radius: 10px; padding: 8px 14px; font: inherit; font-size: 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: background-color 150ms, border-color 150ms, transform 100ms; }
+.btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+.btn:active { transform: translateY(1px); }
+.btn-icon { min-width: 44px; justify-content: center; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-2); border-color: var(--accent-2); color: #1a1208; }
+.btn-close { margin-left: auto; }
+.hero { position: relative; height: clamp(420px, 56vh, 620px); overflow: hidden; display: flex; align-items: center; }
+.hero__sky { position: absolute; inset: 0; background: linear-gradient(180deg, #f9ecd4 0%, #f0d8b2 45%, #dfbd8e 100%); }
+[data-theme="dark"] .hero__sky { background: linear-gradient(180deg, #0d1220 0%, #1a2036 55%, #2a2418 100%); }
+.hero__glow { position: absolute; left: 50%; top: 55%; width: 640px; height: 340px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(ellipse at center, rgba(255, 221, 160, .55), rgba(255, 221, 160, .12) 55%, transparent 72%); filter: blur(2px); animation: glowPulse 14s ease-in-out infinite alternate; pointer-events: none; }
+[data-theme="dark"] .hero__glow { background: radial-gradient(ellipse at center, rgba(217, 165, 95, .45), rgba(217, 165, 95, .1) 55%, transparent 72%); }
+@keyframes glowPulse { from { opacity: .5; transform: translate(-50%, -50%) scale(.94); } to { opacity: .95; transform: translate(-50%, -50%) scale(1.06); } }
+.hero__temple { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: auto; color: var(--accent); opacity: .22; pointer-events: none; animation: templeBreathe 18s ease-in-out infinite alternate; }
+@keyframes templeBreathe { from { opacity: .14; transform: translateY(6px); } to { opacity: .26; transform: translateY(0); } }
+.hero__content { position: relative; z-index: 3; width: 100%; max-width: 760px; margin: 0 auto; padding: 0 20px; text-align: center; }
+.hero__eyebrow { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.hero__title { font-family: Georgia, 'PT Serif', serif; font-weight: 600; font-size: clamp(30px, 5vw, 54px); line-height: 1.08; margin: 0 0 12px; color: var(--text); text-shadow: 0 1px 0 rgba(255, 255, 255, .35); }
+[data-theme="dark"] .hero__title { color: #f6eee0; text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
+.hero__lead { margin: 0 auto; max-width: 620px; color: var(--muted); font-size: clamp(15px, 1.6vw, 18px); }
+[data-theme="dark"] .hero__lead { color: #cdbfa9; }
+.hero__actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.hero__note { margin: 16px 0 0; font-size: 12px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .hero__glow, .hero__temple { animation: none !important; } .card:hover, .place:hover { transform: none; } }
+
+/* === календарь праздников === */
+.cal-controls { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; }
+.cal-year { font-family: Georgia, 'PT Serif', serif; font-size: 22px; color: var(--accent); min-width: 64px; text-align: center; }
+.cal-layout { display: grid; grid-template-columns: 1fr 320px; gap: 18px; align-items: start; }
+.cal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.cal-month { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px 12px; box-shadow: var(--shadow); }
+.cal-month__title { font-family: Georgia, 'PT Serif', serif; font-size: 15px; font-weight: 600; margin-bottom: 8px; color: var(--accent); }
+.cal-month__days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.cal-day { position: relative; aspect-ratio: 1; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 12px; border-radius: 7px; cursor: default; display: flex; align-items: center; justify-content: center; }
+.cal-day--empty { visibility: hidden; }
+.cal-day--feast { cursor: pointer; background: var(--accent-soft); font-weight: 600; }
+.cal-day--feast::after { content: ''; position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+.cal-day--great { background: var(--accent); color: #fff; }
+.cal-day--great::after { background: #fff; }
+.cal-day--today { outline: 2px solid var(--accent-2); outline-offset: -2px; }
+.cal-day--feast:hover { filter: brightness(1.06); }
+.cal-side { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); position: sticky; top: 84px; }
+.cal-side__title { font-family: Georgia, 'PT Serif', serif; font-size: 17px; margin: 0 0 10px; }
+.cal-upcoming { display: flex; flex-direction: column; gap: 6px; }
+.cal-upcoming__item { display: flex; gap: 10px; align-items: baseline; text-align: left; width: 100%; border: 1px solid transparent; background: transparent; color: inherit; font: inherit; padding: 7px 8px; border-radius: 9px; cursor: pointer; }
+.cal-upcoming__item:not(:disabled):hover { background: var(--accent-soft); border-color: var(--border); }
+.cal-upcoming__item:disabled { cursor: default; opacity: .85; }
+.cal-upcoming__date { color: var(--accent); font-size: 12px; min-width: 86px; font-weight: 600; }
+.cal-upcoming__title { font-size: 14px; }
+.cal-upcoming__item--great .cal-upcoming__title { font-weight: 600; }
+@media (max-width: 900px) {
+  .cal-layout { grid-template-columns: 1fr; }
+  .cal-side { position: static; }
+}
+
+.hero { display: grid !important; place-items: center !important; }
+.hero__content { display: block !important; width: 100% !important; max-width: 760px !important; margin: 0 auto !important; padding: 0 20px !important; text-align: center !important; position: relative !important; left: 0 !important; right: auto !important; top: auto !important; transform: none !important; z-index: 3 !important; }
+.hero__title, .hero__lead, .hero__eyebrow, .hero__note { text-align: center !important; }
+.hero__lead { margin-left: auto !important; margin-right: auto !important; }
+
+/* === переключатель языка молитвы === */
+.lang-btn { min-width: 58px; justify-content: center; font-size: 13px; letter-spacing: .03em; }
+.lang-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+[data-theme="dark"] .lang-btn.active { color: #14110e; }
+/* === скрытие по атрибуту hidden (перебивает display у .btn и др.) === */
+[hidden] { display: none !important; }
+
+/* === шапка: единый вид на всех страницах === */
+.site-header { background: var(--panel) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border-bottom: 1px solid var(--border); box-shadow: 0 1px 0 rgba(0, 0, 0, .05); }
+.site-header__inner {
+  max-width: 1180px; margin: 0 auto; padding: 0 20px;
+  min-height: 64px; display: flex; align-items: center; gap: 24px; flex-wrap: nowrap;
+}
+.brand { flex: 0 0 auto; gap: 9px; }
+.brand__cross { font-size: 22px; }
+.brand__text { font-size: 19px; }
+.nav { flex: 1 1 auto; display: flex; gap: 4px; justify-content: center; align-items: center; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav__link { white-space: nowrap; padding: 8px 12px; font-size: 15px; border-radius: 9px; color: var(--text); opacity: .82; }
+.nav__link:hover { background: var(--accent-soft); opacity: 1; }
+.nav__link--active { color: var(--accent); opacity: 1; font-weight: 600; background: var(--accent-soft); }
+.toolbar { flex: 0 0 auto; display: flex; gap: 8px; align-items: center; }
+.site-header .btn { height: 38px; padding: 0 13px; font-size: 14px; white-space: nowrap; }
+.site-header .btn-icon { min-width: 44px; }
+@media (max-width: 860px) {
+  .site-header__inner { gap: 12px; min-height: 56px; padding: 0 12px; flex-wrap: wrap; }
+  .nav { order: 3; flex: 1 0 100%; justify-content: flex-start; padding-bottom: 8px; }
+  .brand__text { font-size: 17px; }
+}
+
+/* активная карточка места — читаемый контраст */
+.place.active { background: var(--accent-soft) !important; border-color: var(--accent) !important; color: var(--text) !important; }
+.place.active .place__title, .place__title { color: var(--text); }
+.place.active .place__city, .place.active .place__text { color: var(--muted); }
+
+.places-filter { margin-bottom: 10px; }
+.places-filter .search-input { font-size: 14px; padding: 9px 12px; }
+#places-more { margin-top: 10px; }
+
+.pager { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; align-items: center; margin: 28px 0 8px; }
+.pager__btn {
+  min-width: 40px; padding: 8px 12px; border: 1px solid var(--border); background: var(--panel);
+  color: var(--text); border-radius: 10px; font: inherit; font-size: 14px; cursor: pointer;
+  transition: background-color 150ms, border-color 150ms;
+}
+.pager__btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+.pager__btn.active { background: var(--accent); border-color: var(--accent); color: #fff; cursor: default; }
+[data-theme="dark"] .pager__btn.active { color: #14110e; }
+.pager__btn.disabled { opacity: .45; cursor: default; }
+.pager__dots { color: var(--muted); padding: 0 4px; }
+
+/* === карточки: избранное, «показать ещё», страница молитвы === */
+.card { position: relative; }
+.card-fav {
+  position: absolute; top: 6px; right: 6px;
+  border: 0; background: transparent; color: var(--muted);
+  font-size: 18px; line-height: 1; padding: 5px 7px; border-radius: 8px; cursor: pointer;
+}
+.card-fav:hover { color: var(--accent); background: var(--accent-soft); }
+.btn-more { display: block; margin: 20px auto 0; }
+.prayer-page { max-width: 860px; }
+.prayer-page__title { font-family: Georgia, 'PT Serif', serif; font-size: clamp(22px, 3vw, 32px); margin: 0 0 6px; line-height: 1.25; }
+.prayer-page__langs { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 18px; }
+.prayer-page__src { margin-top: 22px; }
+@media print {
+  .site-header, .footer, .prayer-page__langs, .toast { display: none !important; }
+  .prayer-page { max-width: none; padding: 0; }
+  .prayer-page__title { font-size: 16pt; }
+  .prayer-text { font-size: 13pt; }
+}
+
+/* === фото-фон hero (Хагиа София / церковь в снегу) + снег === */
+.hero__snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.hero__photo { display: none; }
+.has-hero-photo .hero__photo {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: #0b0d12;
+  background-image: var(--hero-photo, none);
+  background-size: cover;
+  background-position: center 42%;
+  background-repeat: no-repeat;
+  animation: kenburns 34s ease-in-out infinite alternate;
+}
+@keyframes kenburns {
+  from { transform: scale(1); background-position: center 44%; }
+  to { transform: scale(1.04); background-position: center 40%; }
+}
+.has-hero-photo .hero__sky {
+  background-image: linear-gradient(180deg, rgba(8, 9, 14, .55) 0%, rgba(10, 11, 18, .08) 38%, rgba(6, 7, 11, .68) 100%);
+  box-shadow: none;
+}
+.has-hero-photo .hero__photo { filter: brightness(1.08) saturate(1.03); }
+.has-hero-photo .hero__temple { display: none; }
+.has-hero-photo .hero__glow { opacity: .16 !important; }
+.has-hero-photo .hero__eyebrow { color: #f4d3a0; text-shadow: 0 1px 10px rgba(0, 0, 0, .8); }
+.has-hero-photo .hero__title { color: #fff; text-shadow: 0 2px 28px rgba(0, 0, 0, .85), 0 1px 3px rgba(0, 0, 0, .7); }
+.has-hero-photo .hero__lead { color: #f8f2e6; text-shadow: 0 2px 12px rgba(0, 0, 0, .95), 0 0 28px rgba(0, 0, 0, .8); }
+.has-hero-photo .hero__note {
+  color: #f3ead9;
+  background: rgba(10, 10, 14, .45);
+  padding: 7px 14px;
+  border-radius: 999px;
+  display: inline-block;
+  backdrop-filter: blur(2px);
+}
+
+.has-hero-photo .hero .btn { backdrop-filter: blur(6px); background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .48); color: #fff; }
+.has-hero-photo .hero .btn:hover { background: rgba(255, 255, 255, .28); border-color: #fff; }
+.has-hero-photo .hero .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.has-hero-photo .hero .btn-primary:hover { background: var(--accent-2); border-color: var(--accent-2); color: #1a1208; }
+@media (max-width: 700px) {
+  .has-hero-photo .hero__photo { background-size: cover; animation: none; }
+}
+
+
+

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Молитва — Православный молитвослов</title>
+  <meta name="theme-color" content="#a9762f">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__cross" aria-hidden="true">☦</span>
+        <span class="brand__text">Молитвослов</span>
+      </a>
+      <nav class="nav" aria-label="Навигация">
+        <a class="nav__link nav__link--active" href="catalog.html">Молитвы</a>
+        <a class="nav__link" href="index.html#calendar">Календарь</a>
+        <a class="nav__link" href="index.html#places">Святые места</a>
+        <a class="nav__link" href="index.html#favorites-section">Избранное</a>
+      </nav>
+      <div class="toolbar">
+        <button type="button" class="btn btn-icon" data-action="print" aria-label="Распечатать">Печать</button>
+        <button type="button" class="btn btn-icon" data-action="copy" aria-label="Скопировать текст">Копировать</button>
+        <button type="button" class="btn btn-icon" data-action="share" aria-label="Скопировать ссылку">Ссылка</button>
+        <button type="button" class="btn btn-icon" data-action="theme" aria-label="Переключить тему">Тема</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section prayer-page">
+    <h1 id="pp-title" class="prayer-page__title">Загрузка…</h1>
+    <p id="pp-meta" class="card-meta"></p>
+    <p id="pp-warn" class="warning" hidden>Текст требует сверки с печатным молитвословом.</p>
+    <div class="prayer-page__langs">
+      <button type="button" class="btn lang-btn" data-lang="rus" hidden>РСЛ (русский)</button>
+      <button type="button" class="btn lang-btn" data-lang="slav" hidden>ЦСЛ (церковнослав.)</button>
+      <button type="button" class="btn" data-action="fav" id="pp-fav" hidden>☆ В избранное</button>
+      <button type="button" class="btn btn-icon" data-action="font-dec" aria-label="Уменьшить шрифт">A−</button>
+      <button type="button" class="btn btn-icon" data-action="font-inc" aria-label="Увеличить шрифт">A+</button>
+    </div>
+    <pre id="pp-text" class="prayer-text">Загрузка текста…</pre>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data/prayers.js"></script>
+  <script src="data/extra-prayers.js"></script>
+  <script src="data/chunks/manifest.js"></script>
+  <script src="data/bank-tropar.js"></script>
+  <script src="data/psalmy.js"></script>
+  <script src="data/extra-psalms.js"></script>
+  <script src="assets/prayer-page.js" defer></script>
+</body>
+</html>

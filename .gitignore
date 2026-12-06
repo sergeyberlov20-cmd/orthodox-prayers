@@ -1,0 +1,33 @@
+# зависимости и сборка
+node_modules/
+__pycache__/
+*.pyc
+
+# служебное
+logs/
+*.log
+*.bak
+.parts_*/
+data/_scraped*.json
+data/scraped.json
+data/scraped2.json
+data/scraped3.json
+data/scraped4.json
+data/scraped5.json
+data/scraped.js
+
+# черновики модели и промпты
+_raw-model/
+_prompts/
+
+# скриншоты и тестовые артефакты
+shot-*.png
+h-*.png
+login*.png
+gifs-found.json
+gifs-gallery.html
+
+# системное
+Thumbs.db
+desktop.ini
+.DS_Store

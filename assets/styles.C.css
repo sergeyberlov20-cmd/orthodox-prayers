@@ -1,0 +1,10 @@
+﻿.hero { position relative; height 600px; background var(--bg); display flex; align-items center; justify-content center; overflow hidden; z-index 1 }
+.hero__title { font-family Georgia, 'PT Serif', serif; font-size clamp(48px,8vw,72px); color #fff; text-shadow 0 6px 30px rgba(0,0,0,.5); margin 0 0 12px }
+.hero__text { font-size clamp(18px,2.5vw,24px); color #e0a27a; max-width 760px; text-shadow 0 4px 20px rgba(0,0,0,.3) }
+.nav { display flex; gap 16px; justify-content center; margin-bottom 24px }
+.nav__item { color var(--text); font-size 15px; cursor pointer; transition color 150ms }
+.nav__item:hover { color var(--accent) }
+.hero__glow { position absolute; top -50%; left -50%; width 300%; height 300%; background radial-gradient(circle, rgba(255,255,255,.1), transparent); animation glow 8s infinite alternate }
+.hero__temple { position absolute; bottom 0; right 0; width 40%; max-width 600px; opacity .8; animation temple 10s infinite alternate }
+@keyframes glow { to { transform translate(50%, 50%) } }
+@keyframes temple { to { transform translateY(-20px) } }

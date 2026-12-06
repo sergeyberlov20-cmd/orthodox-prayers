@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Все молитвы — Православный молитвослов</title>
+  <meta name="theme-color" content="#a9762f">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__cross" aria-hidden="true">☦</span>
+        <span class="brand__text">Молитвослов</span>
+      </a>
+      <nav class="nav" aria-label="Навигация">
+        <a class="nav__link nav__link--active" href="catalog.html">Молитвы</a>
+        <a class="nav__link" href="index.html#calendar">Календарь</a>
+        <a class="nav__link" href="index.html#places">Святые места</a>
+        <a class="nav__link" href="index.html#favorites-section">Избранное</a>
+      </nav>
+      <div class="toolbar">
+        <button type="button" class="btn btn-icon" data-action="theme" aria-label="Переключить тему">Тема</button>
+        <button type="button" class="btn btn-icon" data-action="share" aria-label="Поделиться ссылкой">Ссылка</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <h1 class="section__title">Все молитвы <span class="muted">(<span id="total">0</span>)</span></h1>
+
+    <div class="toolbar toolbar--search">
+      <label class="visually-hidden" for="search">Поиск по молитвам</label>
+      <input type="search" id="search" class="search-input" placeholder="Поиск по названию и категории" autocomplete="off">
+    </div>
+
+    <div id="categories" class="chips" role="group" aria-label="Категории молитв"></div>
+
+    <p id="count" class="card-meta"></p>
+    <section id="list" class="grid"></section>
+    <p id="empty" class="empty" hidden>Ничего не найдено.</p>
+
+    <nav id="pager" class="pager" aria-label="Страницы"></nav>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="footer">
+    <p class="footer__ornament" aria-hidden="true">✧ ❖ ✧</p>
+    <p>Тексты приведены для домашней молитвы; перед публикацией сверяйте с молитвословом.</p>
+  </footer>
+
+  <script src="data/prayers.js"></script>
+  <script src="data/extra-prayers.js"></script>
+  <script src="data/chunks/manifest.js"></script>
+  <script src="data/bank-tropar.js"></script>
+  <script src="data/psalmy.js"></script>
+  <script src="data/extra-psalms.js"></script>
+  <script src="assets/app.js" defer></script>
+  <script src="assets/catalog.js" defer></script>
+</body>
+</html>

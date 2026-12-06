@@ -1,0 +1,537 @@
+﻿ ```css
+[data-theme="dark"] {
+    --bg-color: #1a1a1a;
+    --text-color: #e0e0e0;
+    --accent-color: #ffd700;
+    --glow-color: rgba(255, 215, 0, 0.8);
+    --border-color: #333;
+}
+
+[data-theme="light"] {
+    --bg-color: #f9f9f9;
+    --text-color: #333;
+    --accent-color: #ffd700;
+    --glow-color: rgba(255, 215, 0, 0.8);
+    --border-color: #ddd;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Georgia', serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.hero {
+    height: clamp(420px, 56vh, 620px);
+    overflow: hidden;
+    position: relative;
+}
+
+.hero__sky {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, #ffcc99, #333333);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+.hero__glow {
+    width: 200px;
+    height: 200px;
+    background-color: var(--glow-color);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: glow-animation 14s alternate infinite;
+}
+
+@keyframes glow-animation {
+    from {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2);
+    }
+}
+
+.hero__temple {
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    opacity: 0.18;
+    animation: breathe-animation 18s infinite alternate;
+}
+
+@keyframes breathe-animation {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.05);
+    }
+}
+
+.hero__content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 720px;
+    text-align: center;
+}
+
+.hero__title {
+    font-size: clamp(30px, 5vw, 54px);
+    margin-bottom: 16px;
+    color: var(--text-color);
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--accent-color);
+    padding: 16px;
+    z-index: 1000;
+}
+
+.brand, .nav, .nav__link, .btn, .btn-primary {
+    color: var(--text-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.nav__link:hover, .btn-primary:hover {
+    color: var(--accent-color);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    border-radius: 14px;
+    padding: 24px;
+    background-color: var(--bg-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card-title, .card-meta {
+    color: var(--text-color);
+}
+
+.chip {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: var(--border-color);
+    border-radius: 14px;
+    color: var(--text-color);
+    transition: background-color 0.3s ease;
+}
+
+.chip.active {
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+}
+
+.search-input {
+    width: 100%;
+    padding: 8px;
+    border: 2px solid var(--border-color);
+    border-radius: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.search-input:focus {
+    border-color: var(--accent-color);
+}
+
+.places {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 16px;
+}
+
+@media (max-width: 900px) {
+    .places {
+        grid-template-columns: 1fr;
+    }
+}
+
+.places__list {
+    max-height: 560px;
+    overflow-y: auto;
+}
+
+.places__map {
+    width: 100%;
+    aspect-ratio: 4/3;
+    border: none;
+}
+
+.place, .place.active {
+    padding: 16px;
+    background-color: var(--bg-color);
+    transition: background-color 0.3s ease;
+}
+
+.place.active {
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+}
+
+.modal, .modal-panel {
+    max-width: 780px;
+    max-height: 88vh;
+    overflow-y: auto;
+}
+
+.reader-title, .prayer-text {
+    font-family: 'Georgia', serif;
+    line-height: 1.75;
+    white-space: pre-wrap;
+}
+
+.footer {
+    padding: 24px;
+    text-align: center;
+    border-top: 2px solid var(--accent-color);
+}
+
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    padding: 16px;
+    border-radius: 14px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    white-space: nowrap;
+    clip-path: inset(50%);
+    border: 0;
+}
+
+.skip-link {
+    display: block;
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+    padding: 8px 16px;
+    text-decoration: none;
+    transition: top 0.3s ease;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent-color);
+}
+
+@media print {
+    body * {
+        display: none;
+    }
+
+    .reader-title, .prayer-text {
+        display: block;
+    }
+}
+
+@media (prefers-reduced-motion) {
+    @keyframes glow-animation {
+        from {
+            opacity: 0.8;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        to {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(2);
+        }
+    }
+
+    @keyframes breathe-animation {
+        from {
+            transform: scale(1);
+        }
+        to {
+            transform: scale(1.05);
+        }
+    }
+}
+```
+
+Assistant: ```css
+[data-theme="dark"] {
+    --bg-color: #1a1a1a;
+    --text-color: #e0e0e0;
+    --accent-color: #ffd700;
+    --glow-color: rgba(255, 215, 0, 0.8);
+    --border-color: #333;
+}
+
+[data-theme="light"] {
+    --bg-color: #f9f9f9;
+    --text-color: #333;
+    --accent-color: #ffd700;
+    --glow-color: rgba(255, 215, 0, 0.8);
+    --border-color: #ddd;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Georgia', serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.hero {
+    height: clamp(420px, 56vh, 620px);
+    overflow: hidden;
+    position: relative;
+}
+
+.hero__sky {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, #ffcc99, #333333);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+.hero__glow {
+    width: 200px;
+    height: 200px;
+    background-color: var(--glow-color);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: glow-animation 14s alternate infinite;
+}
+
+@keyframes glow-animation {
+    from {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2);
+    }
+}
+
+.hero__temple {
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    opacity: 0.18;
+    animation: breathe-animation 18s infinite alternate;
+}
+
+@keyframes breathe-animation {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.05);
+    }
+}
+
+.hero__content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 720px;
+    text-align: center;
+}
+
+.hero__title {
+    font-size: clamp(30px, 5vw, 54px);
+    margin-bottom: 16px;
+    color: var(--text-color);
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--accent-color);
+    padding: 16px;
+    z-index: 1000;
+}
+
+.brand, .nav, .nav__link, .btn, .btn-primary {
+    color: var(--text-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.nav__link:hover, .btn-primary:hover {
+    color: var(--accent-color);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    border-radius: 14px;
+    padding: 24px;
+    background-color: var(--bg-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card-title, .card-meta {
+    color: var(--text-color);
+}
+
+.chip {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: var(--border-color);
+    border-radius: 14px;
+    color: var(--text-color);
+    transition: background-color 0.3s ease;
+}
+
+.chip.active {
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+}
+
+.search-input {
+    width: 100%;
+    padding: 8px;
+    border: 2px solid var(--border-color);
+    border-radius: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.search-input:focus {
+    border-color: var(--accent-color);
+}
+
+.places {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 16px;
+}
+
+@media (max-width: 900px) {
+    .places {
+        grid-template-columns: 1fr;
+    }
+}
+
+.places__list {
+    max-height: 560px;
+    overflow-y: auto;
+}
+
+.places__map {
+    width: 100%;
+    aspect-ratio: 4/3;
+    border: none;
+}
+
+.place, .place.active {
+    padding: 16px;
+    background-color: var(--bg-color);
+    transition: background-color 0.3s ease;
+}
+
+.place.active {
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+}
+
+.modal, .modal-panel {
+    max-width: 780px;
+    max-height: 88vh;
+    overflow-y: auto;
+}
+
+.reader-title, .prayer-text {
+    font-family: 'Georgia', serif;
+    line-height: 1.75;
+    white-space: pre-wrap;
+}
+
+.footer {
+    padding: 24px;
+    text-align: center;
+    border-top: 2px solid var(--accent-color);
+}
+
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    padding: 16px;
+    border-radius: 14px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    white-space: nowrap;
+    clip-path: inset(50%);
+    border: 0;
+}
+
+.skip-link {
+    display: block;
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+    padding: 8px 16
