@@ -6,6 +6,7 @@ var SHELL = [
   './reader.html',
   './places.html',
   './calendar.html',
+  './icons.html',
   './manifest.webmanifest',
   './assets/styles.css',
   './assets/app.js',
@@ -13,10 +14,12 @@ var SHELL = [
   './assets/prayer-page.js',
   './assets/places-map.js',
   './assets/places-page.js',
+  './assets/icons-page.js',
   './assets/calendar-view.js',
   './assets/heat-bg.js',
   './data/prayers.js',
   './data/places.js',
+  './data/icons.js',
   './data/calendar.js',
   './assets/icon.svg'
 ];

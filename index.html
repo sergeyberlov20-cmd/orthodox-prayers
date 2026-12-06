@@ -22,6 +22,7 @@
       <nav class="nav" aria-label="Основная навигация">
         <a class="nav__link" href="catalog.html">Молитвы</a>
         <a class="nav__link" href="calendar.html">Календарь</a>
+        <a class="nav__link" href="icons.html">Иконы</a>
         <a class="nav__link" href="places.html">Святые места</a>
         <a class="nav__link" href="index.html#favorites-section">Избранное</a>
       </nav>
@@ -84,6 +85,12 @@
       <p><a class="btn btn-primary" href="places.html">Открыть карту святых мест →</a></p>
     </section>
 
+    <section id="icons" class="section">
+      <h2 class="section__title">Иконы</h2>
+      <p class="section__lead">Чтимые образы Спасителя и Божией Матери: краткое описание, тип и дни празднования.</p>
+      <p><a class="btn btn-primary" href="icons.html">Открыть иконы →</a></p>
+    </section>
+
     <section id="calendar" class="section">
       <h2 class="section__title">Календарь праздников</h2>
       <p class="section__lead">Неподвижные праздники и переходящие (от Пасхи) по гражданскому стилю. Нажмите на день — увидите его праздники; нажмите праздник в списке справа — откроется молитва или тропарь.</p>
@@ -93,7 +100,7 @@
         <button type="button" class="btn" id="cal-next" aria-label="Следующий год">→</button>
       </div>
       <div class="cal-layout">
-        <div id="calendar-grid" class="cal-grid"></div>
+        <div id="calendar-grid" class="cal-grid cal-grid--single"></div>
         <aside class="cal-side">
           <h3 class="cal-side__title">Ближайшие праздники</h3>
           <div id="calendar-upcoming" class="cal-upcoming"></div>

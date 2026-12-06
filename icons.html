@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Иконы — Православный молитвослов</title>
+  <meta name="description" content="Чтимые иконы Спасителя и Божией Матери: краткие описания и дни празднования.">
+  <meta name="theme-color" content="#a9762f">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__cross" aria-hidden="true">☦</span>
+        <span class="brand__text">Молитвослов</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="nav__link" href="catalog.html">Молитвы</a>
+        <a class="nav__link" href="calendar.html">Календарь</a>
+        <a class="nav__link nav__link--active" href="icons.html">Иконы</a>
+        <a class="nav__link" href="places.html">Святые места</a>
+        <a class="nav__link" href="index.html#favorites-section">Избранное</a>
+      </nav>
+      <div class="toolbar">
+        <button type="button" class="btn btn-icon" data-action="theme" aria-label="Переключить тему">Тема</button>
+        <button type="button" class="btn btn-icon" data-action="share" aria-label="Поделиться ссылкой">Ссылка</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <h1 class="section__title">Иконы <span class="muted">(<span id="icons-count">0</span>)</span></h1>
+    <p class="section__lead">Чтимые образы Спасителя и Божией Матери: краткое описание, тип и дни празднования по гражданскому стилю.</p>
+
+    <div class="toolbar toolbar--search">
+      <label class="visually-hidden" for="icons-search">Поиск по иконам</label>
+      <input type="search" id="icons-search" class="search-input" placeholder="Поиск по названию, описанию, тегам" autocomplete="off">
+    </div>
+
+    <div id="icons-cats" class="chips" role="group" aria-label="Типы икон"></div>
+
+    <section id="icons-list" class="icons-grid"></section>
+    <p id="icons-empty" class="empty" hidden>Ничего не найдено.</p>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="footer">
+    <p class="footer__ornament" aria-hidden="true">✧ ❖ ✧</p>
+    <p>Описания даны кратко и для ознакомления; даты празднований сверяйте с церковным календарём.</p>
+  </footer>
+
+  <script src="data/icons.js"></script>
+  <script src="assets/places-page.js" defer></script>
+  <script src="assets/icons-page.js" defer></script>
+</body>
+</html>
